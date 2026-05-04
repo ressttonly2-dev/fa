@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rumah Gamis Ummu Farras – Busana Syar'i Tengaran</title>
+  <meta name="description" content="Toko busana syar'i, gamis, dan kemko sarimbit berkualitas dengan harga terjangkau. Tersedia semua ukuran. Tengaran, Semarang." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Variables ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --cream: #f7f0e6;
+      --cream2: #efe5d3;
+      --gold: #b8893a;
+      --gold-lt: #d4aa65;
+      --gold-pale: #f0ddb4;
+      --brown: #2e1c0e;
+      --brown2: #5c3b22;
+      --brown3: #9a6c4a;
+      --white: #fdfaf5;
+      --shadow: rgba(46,28,14,0.12);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--brown);
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 3rem;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(46,28,14,0.96);
+      backdrop-filter: blur(12px);
+      padding: 0.9rem 3rem;
+      box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold-lt);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(253,250,245,0.65);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-lt); }
+    .nav-wa {
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      color: var(--brown) !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+    .nav-wa:hover { opacity: 0.9; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(184,137,58,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 85% 85%, rgba(184,137,58,0.1) 0%, transparent 55%),
+        linear-gradient(160deg, #1e0d05 0%, #2e1c0e 45%, #3d2415 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem 1.5rem;
+      position: relative; overflow: hidden;
+    }
+
+    /* Decorative diagonal lines */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent 0px, transparent 80px,
+        rgba(184,137,58,0.03) 80px, rgba(184,137,58,0.03) 81px
+      );
+    }
+
+    .hero-ornament {
+      margin-bottom: 2rem;
+      animation: floatIn 1.2s ease both;
+    }
+
+    .hero-chip {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(184,137,58,0.45);
+      padding: 0.38rem 1.3rem;
+      border-radius: 100px;
+      margin-bottom: 1.6rem;
+      animation: floatIn 1.2s 0.1s ease both;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      color: var(--white);
+      line-height: 1.0;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      animation: floatIn 1.2s 0.2s ease both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-lt);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      color: rgba(253,250,245,0.55);
+      letter-spacing: 0.1em;
+      margin: 1.2rem 0 2.8rem;
+      animation: floatIn 1.2s 0.3s ease both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: floatIn 1.2s 0.4s ease both;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      color: var(--brown); font-family: var(--font-body);
+      font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.9rem 2.2rem; border-radius: 3px;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(184,137,58,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(184,137,58,0.55); }
+
+    .btn-ghost {
+      background: transparent; color: var(--gold-lt);
+      font-family: var(--font-body); font-size: 0.82rem;
+      font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.9rem 2.2rem; border-radius: 3px;
+      text-decoration: none; border: 1px solid rgba(184,137,58,0.4);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(184,137,58,0.1); border-color: var(--gold); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      animation: floatIn 1.2s 0.9s ease both;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: rgba(253,250,245,0.3);
+    }
+    .scroll-bar {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(184,137,58,0.7), transparent);
+      animation: scrollAnim 2.2s ease-in-out infinite;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--brown);
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+    }
+    .stat-item {
+      flex: 1 1 180px; max-width: 240px;
+      padding: 2rem 1.5rem; text-align: center;
+      border-right: 1px solid rgba(253,250,245,0.08);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.4rem; font-weight: 700;
+      color: var(--gold-lt); display: block; line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .stat-label {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(253,250,245,0.45);
+    }
+
+    /* ── SECTIONS SHARED ── */
+    .section { padding: 6rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.42em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1.1; color: var(--brown); margin-bottom: 0.8rem;
+    }
+    .section-title em { font-style: italic; color: var(--brown2); }
+    .rule {
+      width: 44px; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 1rem 0 2.2rem;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-frame {
+      background: linear-gradient(145deg, var(--brown) 0%, var(--brown2) 100%);
+      border-radius: 4px; aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      box-shadow: 16px 16px 0 var(--gold-pale);
+    }
+    .about-frame-inner {
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+      opacity: 0.3;
+    }
+    .about-frame-inner svg { width: 70px; }
+    .about-accent-circle {
+      position: absolute; top: -2rem; right: -2rem;
+      width: 90px; height: 90px;
+      border: 1.5px solid var(--gold); border-radius: 50%; opacity: 0.35;
+    }
+    .about-accent-dot {
+      position: absolute; bottom: 3rem; left: -1rem;
+      width: 12px; height: 12px;
+      background: var(--gold); border-radius: 50%; opacity: 0.5;
+    }
+
+    .about-text p {
+      font-size: 0.97rem; line-height: 1.95; color: var(--brown2);
+      margin-bottom: 1rem;
+    }
+    .about-rating {
+      display: flex; align-items: center; gap: 0.8rem;
+      background: var(--cream); border-radius: 8px; padding: 1rem 1.4rem;
+      margin: 1.8rem 0;
+    }
+    .stars { color: var(--gold); font-size: 1.15rem; letter-spacing: 0.1em; }
+    .rating-info { display: flex; flex-direction: column; }
+    .rating-score {
+      font-family: var(--font-display); font-size: 1.6rem;
+      font-weight: 700; color: var(--brown); line-height: 1;
+    }
+    .rating-count { font-size: 0.78rem; color: var(--brown3); margin-top: 0.15rem; }
+
+    /* ── FEATURES ── */
+    .features { background: var(--cream2); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.4rem; margin-top: 0.5rem;
+    }
+    .feat-card {
+      background: var(--white); border-radius: 6px;
+      padding: 2rem 1.5rem;
+      border-bottom: 3px solid transparent;
+      box-shadow: 0 2px 14px var(--shadow);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .feat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 10px 32px var(--shadow);
+    }
+    .feat-emoji { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+    .feat-card h3 {
+      font-family: var(--font-display); font-size: 1.2rem;
+      font-weight: 600; color: var(--brown); margin-bottom: 0.5rem;
+    }
+    .feat-card p { font-size: 0.87rem; line-height: 1.75; color: var(--brown3); }
+
+    /* ── REVIEWS ── */
+    .reviews { background: var(--brown); }
+    .reviews .section-title { color: var(--cream); }
+    .reviews .eyebrow { color: var(--gold); }
+    .reviews .rule { background: linear-gradient(to right, var(--gold), transparent); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem; margin-top: 0.5rem;
+    }
+    .review-card {
+      background: rgba(253,250,245,0.05);
+      border: 1px solid rgba(184,137,58,0.2);
+      border-radius: 6px; padding: 1.8rem;
+      transition: background 0.3s;
+    }
+    .review-card:hover { background: rgba(253,250,245,0.09); }
+    .review-q {
+      font-family: var(--font-display); font-size: 4rem;
+      color: var(--gold); opacity: 0.35; line-height: 0.8;
+      margin-bottom: 0.6rem;
+    }
+    .review-text {
+      font-size: 0.9rem; line-height: 1.85;
+      color: rgba(253,250,245,0.72); font-style: italic; margin-bottom: 1.2rem;
+    }
+    .review-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.12em; }
+    .review-by {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(184,137,58,0.7); margin-top: 0.3rem;
+    }
+
+    /* ── HOURS ── */
+    .hours { background: var(--white); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    .hours-table tr { border-bottom: 1px solid rgba(92,59,34,0.1); }
+    .hours-table tr:hover { background: rgba(184,137,58,0.05); }
+    .hours-table td { padding: 0.8rem 0.5rem; font-size: 0.9rem; color: var(--brown2); }
+    .hours-table td:first-child { font-weight: 500; color: var(--brown); }
+    .hours-table td:last-child { text-align: right; }
+    .closed-pill {
+      background: rgba(184,137,58,0.12); color: var(--gold);
+      font-size: 0.72rem; padding: 0.2rem 0.65rem;
+      border-radius: 20px; font-weight: 500;
+    }
+    tr.today td { color: var(--brown) !important; font-weight: 600 !important; }
+    tr.today td:first-child { color: var(--gold) !important; }
+
+    .contact-card {
+      background: var(--cream); border-radius: 10px;
+      padding: 2.2rem; box-shadow: 0 4px 24px var(--shadow);
+    }
+    .contact-card h3 {
+      font-family: var(--font-display); font-size: 1.5rem;
+      color: var(--brown); margin-bottom: 1.8rem;
+    }
+    .c-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.3rem; }
+    .c-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .c-detail { display: flex; flex-direction: column; }
+    .c-label {
+      font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.2rem;
+    }
+    .c-value { font-size: 0.9rem; color: var(--brown); font-weight: 500; }
+    .c-value a { color: var(--brown); text-decoration: none; }
+    .c-value a:hover { color: var(--gold); }
+
+    /* ── MAP ── */
+    .map-section { background: var(--cream2); padding: 4rem 1.5rem; }
+    .map-section .container { display: flex; flex-direction: column; gap: 2rem; }
+    .map-wrap {
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 8px 40px var(--shadow);
+      line-height: 0;
+    }
+    .map-wrap iframe {
+      width: 100%; height: 420px; border: none;
+      display: block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #120805;
+      padding: 2.5rem 1.5rem; text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--font-display); font-size: 1.4rem;
+      color: var(--gold-lt); font-weight: 700; margin-bottom: 0.5rem;
+      display: block;
+    }
+    .footer-text {
+      font-size: 0.8rem; color: rgba(253,250,245,0.3);
+      letter-spacing: 0.06em; line-height: 1.9;
+    }
+    .footer-divider {
+      width: 40px; height: 1px;
+      background: var(--gold); opacity: 0.3;
+      margin: 1.2rem auto;
+    }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ── KEYFRAMES ── */
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollAnim {
+      0%, 100% { transform: scaleY(1); opacity: 0.8; }
+      50% { transform: scaleY(0.5); opacity: 0.2; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 800px) {
+      nav { padding: 1.1rem 1.5rem; }
+      nav.scrolled { padding: 0.8rem 1.5rem; }
+      .nav-links { display: none; }
+      .about-grid, .hours-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-frame { aspect-ratio: 4/3; max-width: 380px; margin: 0 auto; }
+    }
+    @media (max-width: 500px) {
+      .stat-item { flex-basis: 50%; }
+      .hero h1 { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════ NAVBAR ════════ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Ummu Farras</a>
+    <ul class="nav-links">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#keunggulan">Keunggulan</a></li>
+      <li><a href="#ulasan">Ulasan</a></li>
+      <li><a href="#jam-buka">Jam Buka</a></li>
+      <li><a href="#lokasi" class="nav-wa">📍 Lokasi</a></li>
+    </ul>
+  </nav>
+
+  <!-- ════════ HERO ════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-ornament">
+      <svg width="100" height="56" viewBox="0 0 100 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 3 L97 53 H3 Z" stroke="#b8893a" stroke-width="1.4" fill="none"/>
+        <path d="M50 13 L87 50 H13 Z" stroke="#b8893a" stroke-width="0.7" fill="none" opacity="0.5"/>
+        <circle cx="50" cy="29" r="9" stroke="#d4aa65" stroke-width="1" fill="none"/>
+        <circle cx="50" cy="29" r="3.5" fill="#b8893a" opacity="0.7"/>
+        <line x1="15" y1="29" x2="38" y2="29" stroke="#b8893a" stroke-width="0.8" opacity="0.6"/>
+        <line x1="62" y1="29" x2="85" y2="29" stroke="#b8893a" stroke-width="0.8" opacity="0.6"/>
+        <circle cx="15" cy="29" r="2" fill="#b8893a" opacity="0.5"/>
+        <circle cx="85" cy="29" r="2" fill="#b8893a" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <div class="hero-chip">Busana Syar'i · Tengaran, Semarang</div>
+
+    <h1>Rumah Gamis<em>Ummu Farras</em></h1>
+    <p class="hero-sub">Gamis &nbsp;·&nbsp; Kemko &nbsp;·&nbsp; Sarimbit &nbsp;·&nbsp; Semua Ukuran &nbsp;·&nbsp; Harga Terjangkau</p>
+
+    <div class="hero-btns">
+      <a href="https://wa.me/6285752931831" target="_blank" rel="noopener" class="btn-gold">📲 Hubungi WhatsApp</a>
+      <a href="#tentang" class="btn-ghost">Lihat Profil ↓</a>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-bar"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ════════ STATS STRIP ════════ -->
+  <div class="stats-strip">
+    <div class="stat-item reveal">
+      <span class="stat-num">5.0</span>
+      <span class="stat-label">Rating Google</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <span class="stat-num">★★★★★</span>
+      <span class="stat-label">Pelanggan Puas</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <span class="stat-num">All</span>
+      <span class="stat-label">Semua Ukuran</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <span class="stat-num">6 hari</span>
+      <span class="stat-label">Buka Setiap Minggu</span>
+    </div>
+  </div>
+
+  <!-- ════════ ABOUT ════════ -->
+  <section class="section about" id="tentang">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-frame">
+            <div class="about-frame-inner">
+              <svg viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="5" width="40" height="70" rx="3" stroke="#f7f0e6" stroke-width="2"/>
+                <path d="M20 5 C20 5 22 20 30 20 C38 20 40 5 40 5" stroke="#f7f0e6" stroke-width="1.5" fill="none"/>
+                <line x1="16" y1="35" x2="44" y2="35" stroke="#f7f0e6" stroke-width="1"/>
+                <line x1="16" y1="45" x2="44" y2="45" stroke="#f7f0e6" stroke-width="1"/>
+                <line x1="16" y1="55" x2="35" y2="55" stroke="#f7f0e6" stroke-width="1"/>
+              </svg>
+              <svg viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-top:-1rem">
+                <rect x="10" y="5" width="40" height="70" rx="3" stroke="#f7f0e6" stroke-width="2"/>
+                <path d="M20 5 C20 5 22 20 30 20 C38 20 40 5 40 5" stroke="#f7f0e6" stroke-width="1.5" fill="none"/>
+              </svg>
+            </div>
+          </div>
+          <div class="about-accent-circle"></div>
+          <div class="about-accent-dot"></div>
+        </div>
+
+        <div class="about-text reveal reveal-delay-1">
+          <p class="eyebrow">Tentang Kami</p>
+          <h2 class="section-title">Butik Syar'i yang<em>Ramah & Terpercaya</em></h2>
+          <div class="rule"></div>
+          <p>Rumah Gamis Ummu Farras adalah butik busana muslimah syar'i yang berlokasi di Tluko, Tengaran, Kabupaten Semarang. Kami hadir untuk memenuhi kebutuhan pakaian islami Anda dan keluarga dengan koleksi gamis, kemko, serta busana sarimbit berkualitas.</p>
+          <p>Dengan pelayanan yang ramah dan harga yang terjangkau, kami menyediakan berbagai pilihan ukuran mulai dari kecil hingga besar, sehingga semua kalangan dapat berbelanja dengan nyaman.</p>
+          <p>Pemilik yang dikenal baik hati dan bersahabat membuat pengalaman berbelanja di sini terasa hangat seperti berbelanja dari keluarga sendiri.</p>
+
+          <div class="about-rating">
+            <div>
+              <div class="rating-score">5.0</div>
+            </div>
+            <div>
+              <div class="stars">★★★★★</div>
+              <div class="rating-count">6 ulasan di Google Maps</div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/6285752931831" target="_blank" rel="noopener" class="btn-gold" style="display:inline-block;">Pesan Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FEATURES ════════ -->
+  <section class="section features" id="keunggulan">
+    <div class="container">
+      <p class="eyebrow reveal">Mengapa Kami</p>
+      <h2 class="section-title reveal">Keunggulan <em>Ummu Farras</em></h2>
+      <div class="rule reveal"></div>
+      <div class="features-grid">
+        <div class="feat-card reveal">
+          <span class="feat-emoji">👗</span>
+          <h3>Gamis & Kemko Berkualitas</h3>
+          <p>Koleksi gamis dan kemko sarimbit pilihan dengan bahan berkualitas, cocok untuk berbagai kesempatan sehari-hari maupun acara formal.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-1">
+          <span class="feat-emoji">📏</span>
+          <h3>Semua Ukuran Tersedia</h3>
+          <p>Dari ukuran kecil hingga besar, kami memastikan semua pelanggan mendapatkan pakaian yang pas dan nyaman dikenakan.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-2">
+          <span class="feat-emoji">💰</span>
+          <h3>Harga Terjangkau</h3>
+          <p>Busana syar'i berkualitas tidak harus mahal. Kami berkomitmen memberikan harga yang ramah di kantong tanpa mengorbankan kualitas.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-3">
+          <span class="feat-emoji">🤝</span>
+          <h3>Pelayanan Bersahabat</h3>
+          <p>Pemilik yang ramah dan bersahabat siap membantu Anda menemukan pilihan busana yang tepat sesuai kebutuhan dan selera.</p>
+        </div>
+        <div class="feat-card reveal">
+          <span class="feat-emoji">👨‍👩‍👧‍👦</span>
+          <h3>Busana Sarimbit Keluarga</h3>
+          <p>Tersedia pilihan kemko dan gamis sarimbit untuk pasangan dan keluarga agar tampil serasi di setiap momen bersama.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-1">
+          <span class="feat-emoji">📲</span>
+          <h3>Mudah Dihubungi</h3>
+          <p>Hubungi kami langsung via WhatsApp untuk tanya koleksi, ukuran, harga, atau reservasi kunjungan ke toko.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ REVIEWS ════════ -->
+  <section class="section reviews" id="ulasan">
+    <div class="container">
+      <p class="eyebrow reveal">Ulasan Pelanggan</p>
+      <h2 class="section-title reveal">Apa Kata <em>Mereka</em></h2>
+      <div class="rule reveal"></div>
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <div class="review-q">"</div>
+          <p class="review-text">MasyaAllah, akhirnya menemukan butik syar'i yang menyediakan ukuran kecil hingga besar dengan harga terjangkau, penjualnya sangat ramah.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-by">— Pelanggan Google Maps</div>
+        </div>
+        <div class="review-card reveal reveal-delay-1">
+          <div class="review-q">"</div>
+          <p class="review-text">Pelanggan tetap saya membeli baju gamis dari Ummu Farras, orangnya baik dan ramah.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-by">— Pelanggan Setia</div>
+        </div>
+        <div class="review-card reveal reveal-delay-2">
+          <div class="review-q">"</div>
+          <p class="review-text">Kualitas dan pilihan bajunya oke, saya rutin beli baju untuk istri di sini. Rekomen banget!</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-by">— Pelanggan Rutin</div>
+        </div>
+        <div class="review-card reveal reveal-delay-3">
+          <div class="review-q">"</div>
+          <p class="review-text">Penjualnya baik, saya rutin beli kemko atau gamis untuk sarimbit keluarga dari toko ini. Puas!</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-by">— Pelanggan Keluarga</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ HOURS & CONTACT ════════ -->
+  <section class="section hours" id="jam-buka">
+    <div class="container">
+      <p class="eyebrow reveal">Informasi Toko</p>
+      <h2 class="section-title reveal">Jam Buka & <em>Kontak</em></h2>
+      <div class="rule reveal"></div>
+
+      <div class="hours-grid">
+        <div class="reveal">
+          <table class="hours-table">
+            <tbody>
+              <tr class="day-row" data-day="Monday">
+                <td>Senin</td>
+                <td>07.00 – 18.30</td>
+              </tr>
+              <tr class="day-row" data-day="Tuesday">
+                <td>Selasa</td>
+                <td>08.00 – 17.00</td>
+              </tr>
+              <tr class="day-row" data-day="Wednesday">
+                <td>Rabu</td>
+                <td>07.00 – 20.00</td>
+              </tr>
+              <tr class="day-row" data-day="Thursday">
+                <td>Kamis</td>
+                <td>07.00 – 20.00</td>
+              </tr>
+              <tr class="day-row" data-day="Friday">
+                <td>Jumat</td>
+                <td><span class="closed-pill">Tutup</span></td>
+              </tr>
+              <tr class="day-row" data-day="Saturday">
+                <td>Sabtu</td>
+                <td>07.00 – 20.00</td>
+              </tr>
+              <tr class="day-row" data-day="Sunday">
+                <td>Minggu</td>
+                <td>07.00 – 18.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="contact-card reveal reveal-delay-1">
+          <h3>Hubungi Kami</h3>
+
+          <div class="c-item">
+            <div class="c-icon">📞</div>
+            <div class="c-detail">
+              <span class="c-label">WhatsApp / Telepon</span>
+              <span class="c-value">
+                <a href="https://wa.me/6285752931831" target="_blank" rel="noopener">+62 857-5293-1831</a>
+              </span>
+            </div>
+          </div>
+
+          <div class="c-item">
+            <div class="c-icon">📍</div>
+            <div class="c-detail">
+              <span class="c-label">Alamat</span>
+              <span class="c-value">Tluko, RT 15 RW 09, Butuh,<br>Kec. Tengaran, Kab. Semarang,<br>Jawa Tengah 50775</span>
+            </div>
+          </div>
+
+          <div class="c-item">
+            <div class="c-icon">🗺️</div>
+            <div class="c-detail">
+              <span class="c-label">Google Maps</span>
+              <span class="c-value">
+                <a href="https://maps.app.goo.gl/Z65CiyxtQUGDZJhe7" target="_blank" rel="noopener">Buka di Google Maps →</a>
+              </span>
+            </div>
+          </div>
+
+          <a href="https://wa.me/6285752931831" target="_blank" rel="noopener" class="btn-gold" style="display:block;text-align:center;margin-top:1.5rem;">💬 Chat WhatsApp Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ MAP ════════ -->
+  <section class="map-section" id="lokasi">
+    <div class="container">
+      <p class="eyebrow reveal">Temukan Kami</p>
+      <h2 class="section-title reveal">Lokasi <em>Toko</em></h2>
+      <div class="rule reveal"></div>
+      <div class="map-wrap reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d990.5567!2d110.5094106!3d-7.4009718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a7bde3b0cda25%3A0x6318c989f3254808!2sRumah%20Gamis%20UMMU%20FARRAS!5e0!3m2!1sid!2sid!4v1714800000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Lokasi Rumah Gamis Ummu Farras">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer>
+    <span class="footer-logo">Rumah Gamis Ummu Farras</span>
+    <div class="footer-divider"></div>
+    <p class="footer-text">
+      Tluko RT 15/09, Kec. Tengaran, Kab. Semarang, Jawa Tengah 50775<br>
+      📞 <a href="https://wa.me/6285752931831" style="color:var(--gold-lt);text-decoration:none;">+62 857-5293-1831</a>
+      &nbsp;·&nbsp; Rating Google ★ 5.0
+    </p>
+    <div class="footer-divider"></div>
+    <p class="footer-text" style="font-size:0.72rem;opacity:0.5;">© 2025 Rumah Gamis Ummu Farras. Semua hak dilindungi.</p>
+  </footer>
+
+  <script>
+    // ── Scroll-aware navbar ──
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Reveal on scroll ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 70);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Highlight today's row ──
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const today = days[new Date().getDay()];
+    document.querySelectorAll('.day-row').forEach(row => {
+      if (row.dataset.day === today) row.classList.add('today');
+    });
+
+    // ── Smooth anchors ──
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  </script>
+</body>
+</html>
